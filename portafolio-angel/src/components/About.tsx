@@ -6,14 +6,14 @@ export default function About() {
           <p className="text-zinc-500 text-sm uppercase tracking-widest mb-3">
             Sobre mí
           </p>
-          <h2 className="text-4xl font-bold mb-6">Un dev apasionado por el código</h2>
+          <h2 className="text-4xl font-bold mb-6">Desarrollo la lógica y las conexiones que las convierten en productos funcionales.</h2>
           <p className="text-zinc-400 leading-relaxed mb-4">
             Soy un desarrollador web y móvil enfocado en crear experiencias digitales modernas y funcionales.
             Me gusta construir desde cero con atención al detalle, tanto en el frontend como en el backend.
           </p>
           <p className="text-zinc-400 leading-relaxed">
             Cuando no estoy programando, estoy aprendiendo nuevas tecnologías, contribuyendo a proyectos
-            y perfeccionando mi craft.
+            y perfeccionando mi trabajo.
           </p>
         </div>
 

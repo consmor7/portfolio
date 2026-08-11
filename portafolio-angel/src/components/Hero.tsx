@@ -1,4 +1,12 @@
+import profilePicture from '../assets/profile.png'
+import ProfileCard from './ProfileCard'
+import iconPattern from '../assets/hero.png'
+
 export default function Hero() {
+  const scrollToContact = () => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <section
       id="hero"
@@ -15,7 +23,7 @@ export default function Hero() {
             <span className="text-zinc-400">Constantino</span>
           </h1>
           <p className="text-zinc-400 text-xl mb-8">
-            Web &amp; Mobile Developer
+            Full Stack Web Developer
           </p>
           <div className="flex gap-4 flex-wrap">
             <a
@@ -33,23 +41,23 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Avatar placeholder */}
+        {/* Profile card */}
         <div className="flex justify-center md:justify-end">
-          <div className="w-64 h-64 md:w-80 md:h-80 rounded-full bg-zinc-800 border border-white/10 flex items-center justify-center overflow-hidden">
-            <img
-              src="/hero.png"
-              alt="Angel Constantino"
-              className="w-full h-full object-cover"
-              onError={(e) => {
-                const target = e.target as HTMLImageElement
-                target.style.display = 'none'
-                if (target.parentElement) {
-                  target.parentElement.innerHTML =
-                    '<span class="text-7xl">👤</span>'
-                }
-              }}
-            />
-          </div>
+          <ProfileCard
+            name=""
+            title=""
+            handle="angelconstantino"
+            status="Online"
+            contactText="Contact Me"
+            avatarUrl={profilePicture}
+            showUserInfo={false}
+            enableTilt={true}
+            enableMobileTilt={false}
+            onContactClick={() => console.log('Contact clicked')}
+            iconUrl={iconPattern}
+            behindGlowEnabled={false}
+            innerGradient="linear-gradient(145deg,#60496e8c 0%,#71C4FF44 100%)"
+          />
         </div>
       </div>
     </section>

@@ -1,36 +1,72 @@
-const skills = [
-  { name: 'JavaScript', level: 90 },
-  { name: 'TypeScript', level: 80 },
-  { name: 'React', level: 85 },
-  { name: 'React Native', level: 75 },
-  { name: 'Node.js', level: 70 },
-  { name: 'Tailwind CSS', level: 90 },
-  { name: 'Git', level: 85 },
-  { name: 'SQL', level: 65 },
+import {
+  Atom,
+  Braces,
+  Cloud,
+  Code2,
+  Database,
+  GitBranch,
+  Layers,
+  Palette,
+  Server,
+  Smartphone,
+  SquareTerminal,
+  Workflow,
+  type LucideIcon,
+} from 'lucide-react'
+import LogoLoop, { type LogoItem } from './LogoLoop'
+
+type TechLogo = {
+  name: string
+  icon: LucideIcon
+}
+
+const technologies: TechLogo[] = [
+  { name: 'React', icon: Atom },
+  { name: 'JavaScript', icon: Braces },
+  { name: 'TypeScript', icon: Code2 },
+  { name: 'Node.js', icon: Server },
+  { name: 'Databases', icon: Database },
+  { name: 'Tailwind CSS', icon: Palette },
+  { name: 'Git', icon: GitBranch },
+  { name: 'Cloud', icon: Cloud },
+  { name: 'Mobile', icon: Smartphone },
+  { name: 'CLI', icon: SquareTerminal },
+  { name: 'APIs', icon: Workflow },
+  { name: 'Frontend', icon: Layers },
 ]
+
+const techLogos: LogoItem[] = technologies.map(({ name, icon: Icon }) => ({
+  node: (
+    <div className="inline-flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-5 py-3 text-zinc-300 shadow-sm shadow-black/20">
+      <Icon className="h-7 w-7 text-white" strokeWidth={1.7} aria-hidden="true" />
+      <span className="text-base font-medium leading-none whitespace-nowrap">{name}</span>
+    </div>
+  ),
+  title: name,
+  ariaLabel: name,
+}))
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 px-6">
+    <section id="skills" className="overflow-hidden py-24 px-6">
       <div className="max-w-6xl mx-auto">
         <p className="text-zinc-500 text-sm uppercase tracking-widest mb-3">Skills</p>
         <h2 className="text-4xl font-bold mb-12">Tecnologías que manejo</h2>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {skills.map((skill) => (
-            <div key={skill.name}>
-              <div className="flex justify-between mb-2">
-                <span className="text-sm font-medium">{skill.name}</span>
-                <span className="text-sm text-zinc-500">{skill.level}%</span>
-              </div>
-              <div className="h-1.5 bg-zinc-800 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-white rounded-full transition-all duration-700"
-                  style={{ width: `${skill.level}%` }}
-                />
-              </div>
-            </div>
-          ))}
+        <div className="w-full overflow-hidden">
+          <LogoLoop
+            logos={techLogos}
+            speed={80}
+            direction="left"
+            logoHeight={48}
+            gap={48}
+            hoverSpeed={0}
+            scaleOnHover
+            fadeOut
+            fadeOutColor="#0b0b0b"
+            ariaLabel="Tecnologías que manejo"
+            className="w-full"
+          />
         </div>
       </div>
     </section>

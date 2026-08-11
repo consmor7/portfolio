@@ -43,13 +43,13 @@ export default function Contact() {
         </form>
 
         <div className="flex justify-center gap-6 mt-12 text-zinc-500 text-sm">
-          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
+          <a href="https://github.com/consmor7" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
             GitHub
           </a>
-          <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
+          <a href="https://www.linkedin.com/in/angel-constantino-a3017a1a5/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
             LinkedIn
           </a>
-          <a href="mailto:angel@example.com" className="hover:text-white transition">
+          <a href="angelconstantinomorales@gmail.com" target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
             Email
           </a>
         </div>
